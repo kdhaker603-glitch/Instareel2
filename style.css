@@ -1,0 +1,726 @@
+/* =========================================================
+   PREMIUM 70/30 SHORTS / REELS UI
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+
+  font-family:
+    "Poppins",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+   ========================================================= */
+
+#reelsContainer {
+  position: relative;
+
+  width: 100%;
+  height: 100dvh;
+
+  overflow: hidden;
+
+  background: #000;
+
+  isolation: isolate;
+}
+
+
+/* =========================================================
+   REEL — 70%
+   ========================================================= */
+
+.reel {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 70vh;
+
+  overflow: hidden;
+
+  background: #050505;
+
+  border-radius: 0 0 18px 18px;
+
+  z-index: 2;
+
+  transition:
+    top 0.45s cubic-bezier(.22, 1, .36, 1),
+    transform 0.45s cubic-bezier(.22, 1, .36, 1),
+    opacity 0.35s ease;
+}
+
+
+/* =========================================================
+   NEXT REEL — 30%
+   ========================================================= */
+
+.reel.next {
+  top: 70vh;
+  left: 0;
+
+  width: 100%;
+  height: 30vh;
+
+  opacity: 0.95;
+
+  transform: scale(0.96);
+
+  border-radius: 18px 18px 0 0;
+
+  z-index: 1;
+
+  overflow: hidden;
+
+  transition:
+    top 0.45s cubic-bezier(.22, 1, .36, 1),
+    transform 0.45s cubic-bezier(.22, 1, .36, 1),
+    opacity 0.35s ease;
+}
+
+
+/* =========================================================
+   VIDEO
+   ========================================================= */
+
+.reel video {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  border-radius: inherit;
+
+  background: #000;
+
+  transform: scale(1.015);
+
+  user-select: none;
+  -webkit-user-select: none;
+
+  -webkit-touch-callout: none;
+}
+
+
+/* =========================================================
+   CINEMATIC GRADIENT
+   ========================================================= */
+
+.reel::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 3;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.42) 0%,
+      rgba(0, 0, 0, 0.08) 22%,
+      rgba(0, 0, 0, 0.02) 45%,
+      rgba(0, 0, 0, 0.18) 62%,
+      rgba(0, 0, 0, 0.78) 100%
+    );
+}
+
+
+/* =========================================================
+   PREMIUM TOP BRAND
+   ========================================================= */
+
+.reel::after {
+  content: "SHORTS";
+
+  position: absolute;
+
+  top: calc(env(safe-area-inset-top) + 15px);
+  left: 16px;
+
+  z-index: 8;
+
+  padding: 7px 12px;
+
+  border-radius: 999px;
+
+  background: rgba(15, 15, 15, 0.42);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+
+  color: rgba(255, 255, 255, 0.95);
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 1.5px;
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.28),
+    inset 0 1px rgba(255, 255, 255, 0.12);
+}
+
+
+/* =========================================================
+   OVERLAY
+   ========================================================= */
+
+.overlay {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  z-index: 10;
+
+  width: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: flex-end;
+
+  padding:
+    18px
+    18px
+    calc(env(safe-area-inset-bottom) + 18px);
+
+  text-align: center;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   SWIPE HINT
+   ========================================================= */
+
+.swipe-hint {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  padding: 9px 15px;
+
+  min-height: 52px;
+
+  border-radius: 18px;
+
+  background:
+    rgba(12, 12, 12, 0.52);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.38),
+    inset 0 1px rgba(255, 255, 255, 0.12);
+
+  animation:
+    floatingSwipe 2.2s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   SWIPE ICON
+   ========================================================= */
+
+.swipe-icon {
+  position: relative;
+
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255, 255, 255, 0.10);
+
+  border:
+    1px solid rgba(255, 255, 255, 0.18);
+
+  overflow: hidden;
+}
+
+.swipe-icon span {
+  display: block;
+
+  color: #fff;
+
+  font-size: 20px;
+
+  line-height: 1;
+
+  font-weight: 700;
+
+  animation:
+    swipeArrow 1.25s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   SWIPE TEXT
+   ========================================================= */
+
+.swipe-text {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  text-align: left;
+}
+
+.swipe-text strong {
+  color: #fff;
+
+  font-size: 13px;
+
+  line-height: 1.2;
+
+  font-weight: 700;
+
+  letter-spacing: 0.1px;
+}
+
+.swipe-text small {
+  margin-top: 3px;
+
+  color: rgba(255, 255, 255, 0.58);
+
+  font-size: 10px;
+
+  line-height: 1.2;
+
+  font-weight: 400;
+
+  letter-spacing: 0.15px;
+}
+
+
+/* =========================================================
+   PREMIUM CTA BUTTON
+   ========================================================= */
+
+button.cta-btn,
+.watch-btn {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  width: min(82vw, 245px);
+
+  height: 46px;
+
+  margin-top: 11px;
+
+  padding: 0 20px;
+
+  border: 0;
+
+  border-radius: 999px;
+
+  outline: none;
+
+  color: #fff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff0050 0%,
+      #ff174f 45%,
+      #ff6a00 100%
+    );
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.1px;
+
+  cursor: pointer;
+
+  overflow: hidden;
+
+  pointer-events: auto;
+
+  box-shadow:
+    0 10px 30px rgba(255, 0, 70, 0.34),
+    0 0 0 1px rgba(255, 255, 255, 0.15);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+/* =========================================================
+   CTA GLOW
+   ========================================================= */
+
+button.cta-btn::after,
+.watch-btn::after {
+  content: "";
+
+  position: absolute;
+
+  inset: -2px;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.22),
+      transparent
+    );
+
+  transform: translateX(-120%);
+
+  animation:
+    buttonShine 3.5s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   CTA HOVER
+   ========================================================= */
+
+button.cta-btn:hover,
+.watch-btn:hover {
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 14px 35px rgba(255, 0, 70, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+
+/* =========================================================
+   CTA TAP
+   ========================================================= */
+
+button.cta-btn:active,
+.watch-btn:active {
+  transform: scale(0.94);
+
+  box-shadow:
+    0 6px 18px rgba(255, 0, 70, 0.32);
+}
+
+
+/* =========================================================
+   PLAY ICON
+   ========================================================= */
+
+.play-icon {
+  width: 25px;
+  height: 25px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255, 255, 255, 0.18);
+
+  font-size: 9px;
+
+  line-height: 1;
+}
+
+
+/* =========================================================
+   NEXT VIDEO GRADIENT
+   ========================================================= */
+
+.reel.next::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 3;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.08),
+      rgba(0, 0, 0, 0.25) 40%,
+      rgba(0, 0, 0, 0.85) 100%
+    );
+}
+
+
+/* =========================================================
+   NEXT VIDEO INDICATOR
+   ========================================================= */
+
+.reel.next .overlay {
+  opacity: 0;
+
+  transform: translateY(12px);
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes floatingSwipe {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+
+}
+
+
+@keyframes swipeArrow {
+
+  0% {
+    transform: translateY(9px);
+
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  65% {
+    transform: translateY(-3px);
+
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-11px);
+
+    opacity: 0;
+  }
+
+}
+
+
+@keyframes buttonShine {
+
+  0% {
+    transform: translateX(-120%);
+  }
+
+  30% {
+    transform: translateX(120%);
+  }
+
+  100% {
+    transform: translateX(120%);
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  .reel {
+    height: 70vh;
+
+    border-radius:
+      0 0 16px 16px;
+  }
+
+  .reel.next {
+    top: 70vh;
+
+    height: 30vh;
+
+    transform: scale(0.965);
+
+    border-radius:
+      16px 16px 0 0;
+  }
+
+  .overlay {
+    padding-left: 14px;
+    padding-right: 14px;
+
+    padding-bottom:
+      calc(env(safe-area-inset-bottom) + 15px);
+  }
+
+  .swipe-hint {
+    padding: 8px 13px;
+
+    min-height: 49px;
+
+    border-radius: 17px;
+  }
+
+  .swipe-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .swipe-text strong {
+    font-size: 12px;
+  }
+
+  .swipe-text small {
+    font-size: 9px;
+  }
+
+  button.cta-btn,
+  .watch-btn {
+    width: min(84vw, 245px);
+
+    height: 45px;
+
+    font-size: 13px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-height: 650px) {
+
+  .swipe-hint {
+    transform: scale(0.92);
+  }
+
+  button.cta-btn,
+  .watch-btn {
+    height: 42px;
+
+    margin-top: 7px;
+  }
+
+}
+
+
+/* =========================================================
+   TABLET / DESKTOP
+   ========================================================= */
+
+@media (min-width: 768px) {
+
+  #reelsContainer {
+    width: 480px;
+
+    margin: 0 auto;
+
+    box-shadow:
+      0 0 100px rgba(0, 0, 0, 0.9);
+  }
+
+  .reel {
+    width: 480px;
+  }
+
+  .reel.next {
+    width: 480px;
+  }
+
+}
+
+
+/* =========================================================
+   REDUCE MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+  }
+
+}
