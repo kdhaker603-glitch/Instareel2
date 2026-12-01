@@ -27,7 +27,7 @@ function createReel(src, isNext = false){
   div.innerHTML = `
     <video src="${src}" muted playsinline preload="auto"></video>
     <div class="overlay">
-      <h3>😳 Swipe up to watch full</h3>
+      <h3>😳 Swipe up to watch full video watch Now </h3>
       <button onclick="goAd()">Watch ▶️</button>
     </div>
   `;
