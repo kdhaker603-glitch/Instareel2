@@ -93,7 +93,7 @@ document.addEventListener("touchend", e=>{
 
 // 🚀 Redirect
 function goAd(){
-  window.location.href = "https://www.effectivecpmnetwork.com/qqpeqkk6d4?key=f64971afd4649ea672a47be5828aa65b";
+  window.location.href = "https://auctionr.org/4/69e84d1b04b0c5b336b5c55ca9ec333e";
 }
 
 // ♾ Infinite auto change
