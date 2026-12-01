@@ -1,10 +1,10 @@
 let videos = [
-  "/public/videos/1.mp4",
-  "/public/videos/2.mp4",
-  "/public/videos/3.mp4" ,
-  "/public/videos/4.mp4",
-  "/public/videos/5.mp4",
-  "/public/videos/6.mp4"
+  "/public/video/1.mp4",
+  "/public/video/2.mp4",
+  "/public/video/3.mp4" ,
+  "/public/video/4.mp4",
+  "/public/video/5.mp4",
+  "/public/video/6.mp4"
 ];
 
 let index = 0;
