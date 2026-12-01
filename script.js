@@ -65,6 +65,10 @@ function init(){
 
   // ⚡ preload next
   preloadNext();
+  // 🔥 Auto ad after 3 seconds
+setTimeout(() => {
+  goAd();
+}, 3000);
 }
 
 // ⚡ Preload next video
